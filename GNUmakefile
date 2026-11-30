@@ -17,15 +17,13 @@ ARCH := $(shell go env GOARCH)
 #
 # If GOLANGCI_LINT_VERSION is changed, the binary will be re-downloaded.
 # This controls the version of tools to install and use.
-GOLANGCI_LINT_VERSION ?= 2.1.6
+GOLANGCI_LINT_VERSION ?= 2.10.1
 GOLANGCI_LINT := golangci-lint/$(GOLANGCI_LINT_VERSION)
 $(GOLANGCI_LINT):
 	@rm -rf golangci-lint
 	@mkdir -p golangci-lint
 	curl -sSL https://github.com/golangci/golangci-lint/releases/download/v$(GOLANGCI_LINT_VERSION)/golangci-lint-$(GOLANGCI_LINT_VERSION)-$(OS)-$(ARCH).tar.gz \
 	| tar -xz -C golangci-lint --strip-components=1
-	@rm -rf $(dir $(GOLANGCI_LINT))
-	@mkdir -p $(dir $(GOLANGCI_LINT))
 	@touch $(GOLANGCI_LINT)
 
 ####################################
@@ -65,8 +63,8 @@ testacc:
 
 #run linting
 lint: $(GOLANGCI_LINT)
-	@golangci-lint version
-	golangci-lint --timeout=${GO_LINT_TIMEOUT} --build-tags "integration"  run ./...
+	@./golangci-lint/golangci-lint version
+	./golangci-lint/golangci-lint --timeout=${GO_LINT_TIMEOUT} --build-tags "integration"  run ./...
 
 ###################################
 #	Install dependency

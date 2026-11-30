@@ -1,4 +1,4 @@
-image: docker.repo.splunkdev.net/ci-cd/ci-container/golang-1.25:4.3.1
+image: docker.repo.splunkdev.net/ci-cd/ci-container/golang-1.26:6.5.3
 
 ###
 ### BASE VARIABLES
