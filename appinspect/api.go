@@ -80,7 +80,7 @@ func (c *Client) CheckValidationStatus(validationID string) (*http.Response, err
 	}
 
 	client := &http.Client{}
-	resp, err := client.Do(req)
+	resp, err := client.Do(req) // #nosec G704 -- AppInspectURL fixes the origin; validationID only affects the path.
 
 	if err != nil {
 		return nil, err

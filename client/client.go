@@ -218,7 +218,7 @@ func GetSplunkLoginTokenWithClient(username, password string, httpClient *http.C
 	}
 
 	req.SetBasicAuth(username, password)
-	resp, err := httpClient.Do(req)
+	resp, err := httpClient.Do(req) // #nosec G704 -- Production callers use SplunkLoginURL; the URL parameter supports test servers.
 	if err != nil {
 		return "", fmt.Errorf("error making request: %w", err)
 	}
@@ -316,7 +316,7 @@ func GetSplunkbaseSessionWithClient(ctx context.Context, username, password stri
 	}
 	req.Header.Set("Content-Type", writer.FormDataContentType())
 
-	res, err := httpClient.Do(req)
+	res, err := httpClient.Do(req) // #nosec G704 -- Production callers use SplunkbaseSessionURL; the URL parameter supports test servers.
 	if err != nil {
 		return "", fmt.Errorf("error making request: %w", err)
 	}

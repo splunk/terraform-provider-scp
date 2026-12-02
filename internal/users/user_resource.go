@@ -40,7 +40,7 @@ type UserInfo struct {
 	ForceChangePass *bool     `json:"forceChangePass,omitempty"`
 	FullName        *string   `json:"fullName,omitempty"`
 	OldPassword     *string   `json:"oldPassword,omitempty"`
-	Password        *string   `json:"password,omitempty"`
+	Password        *string   `json:"password,omitempty"` // #nosec G117 -- Password is intentional input for the ACS user-create request.
 	Roles           *[]string `json:"roles,omitempty"`
 	Name            string    `json:"name"`
 }
